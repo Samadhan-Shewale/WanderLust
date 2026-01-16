@@ -41,8 +41,8 @@ const sessionOptions = {
     resave : false,
     saveUninitialized : true,
     cookie:{
-        expires : Date.now() + 7 *24* 60 * 60 * 1000,
-        maxAge : 7 *24* 60 * 60 * 1000,
+        expires : Date.now() + 7 * 24 * 60 * 60 * 1000,
+        maxAge : 7 * 24 * 60 * 60 * 1000,
         httpOnly : true,
     },
 }
@@ -65,21 +65,14 @@ passport.deserializeUser( User.deserializeUser() );      // to deserialize user 
 app.use((req,res,next) =>{
     res.locals.success = req.flash("success");
     res.locals.error = req.flash("error");
+    res.locals.curUser = req.user ;
     next();
 });
-
-app.get("/demouser", async (req,res, next) =>{
-    let fakeUser = {
-        email : "student@gmail.com",
-        username: "demo-student",
-    }
-    let registedUser = await User.register( fakeUser, "pass123");
-    res.send(registedUser );
-})
 
 app.use("/listings", listingRouter);
 app.use("/listings/:id/reviews",reviewRouter );
 app.use("/", userRouter);
+
 
 
 
