@@ -14,7 +14,6 @@ router.post("/signup", wrapAsync(async(req,res,next) =>{
         let { username, email, password } = req.body;
         let user = new User( {email, username });
         let registeredUser  = await User.register(user, password );
-        console.log(registeredUser);
         req.login(registeredUser, (err) =>{
             if(err){
                 return next(err);
@@ -39,7 +38,13 @@ router.post(
     passport.authenticate("local",{failureRedirect : "/login", failureFlash : true }),
     async (req,res) =>{
         req.flash("success","Welcome back to wanderlust !");
-        let redirectUrl = res.locals.redirectUrl || "/listings"
+
+        // when without logged in user trying to delete review 
+        // redirect() not handle delete request 
+        if( res.locals.redirectUrl){
+            res.locals.redirectUrl = res.locals.redirectUrl.split("/reviews")[0] ;
+        }
+        let redirectUrl = res.locals.redirectUrl || "/listings" ;
         res.redirect( redirectUrl);
 });
 
