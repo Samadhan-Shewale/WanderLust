@@ -7,6 +7,7 @@
         action="/listings/<%=listing._id%>?_method=PUT"
         novalidate
         class="needs-validation"
+        enctype="multipart/form-data"
       >
         <h3>Edit Listing</h3>
         <div class="mb-3">
@@ -26,26 +27,26 @@
         <div class="mg-3">
           <label for="description" class="form-label">description</label>
           <textarea name="listing[description]" 
-          class="form-control" 
-          required>
-<%=listing.description%> </textarea>
+            class="form-control" 
+            required><%=listing.description%> 
+          </textarea>
           <div class="invalid-feedback">
             Please enter short description
           </div>
         </div>
 
         <div class="mb-3">
-          <label for="image" class="form-label"> image link/url</label>
+            <br />
+            Original Listing Image <br/>
+            <img src=" <%=originaImagelUrl %>" alt="img">
+        </div>
+        <div class="mb-3">
+          <label for="image" class="form-label">Upload New Image </label>
           <input
             name="listing[image]"
             class="form-control"
-            type="text"
-            value="<%= listing.image %>"
-            required
+            type="file"
           />
-          <div class="invalid-feedback">
-            Image link/url is needed
-          </div>
         </div>
 
         <div class="row">

@@ -4,20 +4,28 @@ const Listing = require("../models/listing.js");
 const wrapAsync = require("../utils/wrapAsync.js");
 const { isLoggedIn, isOwner,validateListing } = require("../middleware.js");
 const listingControllers  = require("../controllers/listings.js");
+const multer  = require('multer')
+const { storage } = require("../cloudConfig.js");
+const upload = multer({storage})
 
 router
     .route("/" )
     .get( wrapAsync (listingControllers.index ))
     .post( isLoggedIn, 
-    validateListing , 
-    wrapAsync ( listingControllers.createListing ))
+        upload.single('listing[image]'),
+        validateListing,
+        wrapAsync ( listingControllers.createListing ))
 
 router.get("/new", isLoggedIn, listingControllers.renderNewForm);
 
 router
     .route("/:id")
     .get( wrapAsync (listingControllers.showListing))
-    .put( isLoggedIn, isOwner, validateListing, wrapAsync( listingControllers.updateListing ))
+    .put( isLoggedIn, 
+        isOwner, 
+        upload.single('listing[image]'), 
+        validateListing,
+        wrapAsync( listingControllers.updateListing ))
     .delete( isLoggedIn, isOwner, wrapAsync( listingControllers.deleteListings));
 
 // edit and update route

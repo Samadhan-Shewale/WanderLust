@@ -14,16 +14,16 @@ module.exports.signupUser = async(req,res,next) =>{
                 return next(err);
             }
             req.flash("success", "Welcome to Wanderlust!");
-            res.redirect("/listings");
+            return res.redirect("/listings");
         })
     }catch(err){
         req.flash("error", err.message );
-        res.redirect("/signup");
+        return res.redirect("/signup");
     }
 }
 
 module.exports.renderLoginForm =  (req,res) =>{
-    res.render("users/login.ejs");
+    return res.render("users/login.ejs");
 }
 
 module.exports.newUser = async (req,res) =>{

@@ -1,3 +1,5 @@
+require("dotenv").config();
+console.log(process.env.PORT);
 const express = require("express");
 const mongoose = require("mongoose");
 const app = express();

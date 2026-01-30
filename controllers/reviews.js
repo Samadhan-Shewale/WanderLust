@@ -8,7 +8,7 @@ module.exports.newReview = async (req,res) =>{
     listing.reviews.push(newReview );
     await newReview.save();
     await listing.save();
-   res.redirect(`/listings/${listing._id}`)
+    return res.redirect(`/listings/${listing._id}`)
 }
 
 module.exports.destroyReview = async (req,res) =>{
